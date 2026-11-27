@@ -1,5 +1,6 @@
 import com.codeborne.selenide.SelenideElement;
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.interactions.Actions;
 
@@ -8,6 +9,9 @@ import static com.codeborne.selenide.Selenide.*;
 import static com.codeborne.selenide.WebDriverRunner.getWebDriver;
 
 public class DemoQaTest {
+
+    private static final String BUTTONS_PAGE = "https://demoqa.com/buttons";
+    private static final String TOOL_TIPS_PAGE = "https://demoqa.com/tool-tips";
 
     private void doubleClick(SelenideElement element) {
         new Actions(getWebDriver())
@@ -27,12 +31,11 @@ public class DemoQaTest {
     }
 
     @Test
+    @DisplayName("Проверка двойного клика по кнопке")
     void shouldDoubleClickButton() {
-        open("https://demoqa.com/buttons");
+        open(BUTTONS_PAGE);
 
-        SelenideElement doubleClickButton =
-                $("#doubleClickBtn");
-
+        SelenideElement doubleClickButton = $("#doubleClickBtn");
         doubleClick(doubleClickButton);
 
         $("#doubleClickMessage")
@@ -40,12 +43,11 @@ public class DemoQaTest {
     }
 
     @Test
+    @DisplayName("Проверка появления подсказки при наведении курсора")
     void shouldShowTooltipOnHover() {
-        open("https://demoqa.com/tool-tips");
+        open(TOOL_TIPS_PAGE);
 
-        SelenideElement hoverButton =
-                $("#toolTipButton");
-
+        SelenideElement hoverButton = $("#toolTipButton");
         hover(hoverButton);
 
         $(".tooltip-inner")
